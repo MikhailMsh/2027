@@ -32,3 +32,7 @@ Settings → Pages → Deploy from a branch → `main`, папка `/ (root)`.
 | `lib.js` | материалы, «волна цвета», конструктор моделей |
 | `vendor/three.js` | сборка Three.js (MIT) и GSAP (gsap.com/standard-license) |
 | `fonts/` | Unbounded и Nunito (SIL Open Font License) |
+
+## Статистика
+
+Игра на GitHub Pages отправляет имя и результат в счётчик на Netlify (`report` в `game.js`). IP-адреса не сохраняются. Локальные копии ничего не отправляют.

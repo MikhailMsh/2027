@@ -1,5 +1,5 @@
 // Shared foundation: uniforms, noise, materials with the "wave of colour" shader, geometry kit.
-import * as THREE from './vendor/three.js?v=9aac94dc';
+import * as THREE from './vendor/three.js?v=8b07d24a';
 export { THREE };
 
 // ---------- shared uniforms ----------

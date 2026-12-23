@@ -1,5 +1,5 @@
 // The town inside the globe: terrain, buildings, trees, living props.
-import { THREE, U, Kit, G, MATS, mat, xf, rng, fbm, noise, smooth, lerp, clamp, TAU } from './lib.js?v=9aac94dc';
+import { THREE, U, Kit, G, MATS, mat, xf, rng, fbm, noise, smooth, lerp, clamp, TAU } from './lib.js?v=8b07d24a';
 
 export const SPOT = {
   tree: [0, 0], spawn: [0, 39], ded: [3.6, 32], house: [25, 45], pad: [39, 30], factory: [50, -5], yard: [35, -5],

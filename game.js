@@ -1,12 +1,12 @@
 // Новогодняя фабрика чудес: the game loop, hero, camera, dialogue and shared services. Quests live in quests.js.
-import { THREE, U, Kit, G, MATS, mat, makeEnv, clamp, lerp, smooth, damp, rng, TAU } from './lib.js?v=9aac94dc';
-import { gsap } from './vendor/three.js?v=9aac94dc';
-import { makeWorld, SPOT, groundY, WALK_R } from './world.js?v=9aac94dc';
-import { Particles, makeSnow, makeSky, makeGlobe, makePost, GLOBE } from './fx.js?v=9aac94dc';
-import * as CH from './characters.js?v=9aac94dc';
-import { audio } from './audio.js?v=9aac94dc';
-import { CLIPS } from './voice/index.js?v=9aac94dc';
-import { QUESTS, finale, FORTUNES, CHATTER, HITS, makeTV, makeHat } from './quests.js?v=9aac94dc';
+import { THREE, U, Kit, G, MATS, mat, makeEnv, clamp, lerp, smooth, damp, rng, TAU } from './lib.js?v=8b07d24a';
+import { gsap } from './vendor/three.js?v=8b07d24a';
+import { makeWorld, SPOT, groundY, WALK_R } from './world.js?v=8b07d24a';
+import { Particles, makeSnow, makeSky, makeGlobe, makePost, GLOBE } from './fx.js?v=8b07d24a';
+import * as CH from './characters.js?v=8b07d24a';
+import { audio } from './audio.js?v=8b07d24a';
+import { CLIPS } from './voice/index.js?v=8b07d24a';
+import { QUESTS, finale, FORTUNES, CHATTER, HITS, makeTV, makeHat } from './quests.js?v=8b07d24a';
 
 export const $ = (id) => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -222,7 +222,7 @@ const beacons = [];
 function makeBeacons() { QUESTS.forEach((q, i) => { const gr = new THREE.Group(), [x, z] = q.at; const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.9, 22, 28, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uTime: U.uTime }, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 v; uniform float uTime; void main(){ float s=.6+.4*sin(v.x*44.+uTime*1.5+sin(v.y*8.-uTime*2.)); gl_FragColor=vec4(vec3(1.,.72,.25)*pow(1.-v.y,1.8)*s*.42,1.); }' })); beam.position.y = 11; const k = new Kit({ life: false }); k.add(G.tor(1.75, 0.09, 40, 8), '#ffcf57', { r: [Math.PI / 2, 0, 0], p: [0, 0.12, 0] }, 'glow'); const s = new Kit({ life: false }); s.add(G.star(0.62, 0.3, 0.2), '#ffbf2e', {}, 'glow'); const st = s.build(); st.position.y = q.markH ? q.markH - 1.3 : 3.6; gr.add(beam, k.build({ cast: false }), st); gr.position.set(x, groundY(x, z), z); scene.add(gr); beacons.push({ gr, st, i, k: 0 }); }); }
 function beaconsUpdate(dt) { for (const b of beacons) { const on = g.mode === 'play' && !g.quest && questOpen(b.i); b.k = damp(b.k, on ? 1 : 0, 4, dt); b.gr.visible = b.k > 0.02; b.gr.scale.set(b.k, b.k, b.k); b.st.rotation.y = g.t * 2; }
   if (g.mode === 'play' && !g.busy && !g.quest) QUESTS.forEach((q, i) => { const d = Math.hypot(q.at[0] - g.hero.p.x, q.at[1] - g.hero.p.z); if (d > 6.5) q.armed = true; if (questOpen(i) && q.armed && d < (q.r || 2.9)) { q.armed = false; runQuest(i); } }); }
-async function runQuest(i) { g.quest = QUESTS[i]; goal(null); $('card').hidden = true; try { await QUESTS[i].run(); } catch (e) { console.error(e); g.busy = false; g.region = null; follow(); } g.quest = null; g.uiHide = false; if (g.mode === 'play') nextGoal(); }
+async function runQuest(i) { g.quest = QUESTS[i]; run.last = PLACE[QUESTS[i].icon]; goal(null); $('card').hidden = true; try { await QUESTS[i].run(); } catch (e) { console.error(e); g.busy = false; g.region = null; follow(); } g.quest = null; g.uiHide = false; if (g.mode === 'play') nextGoal(); }
 export function nextGoal() { const left = 5 - g.done.slice(0, 5).filter(Boolean).length; goal(g.done[5] ? 'Гуляй сколько хочешь: городок снова живой!' : left === 5 ? 'Нажми сюда или на значок: герой добежит сам' : left > 0 ? `Осталось звёзд: ${left}. Ищи золотые лучи!` : 'Все звёзды собраны! Беги к большой ёлке'); audio.music('explore'); audio.layers(g.stars); }
 
 // a star returns: it rises, the camera pulls back, a wave of colour runs over the world
@@ -232,7 +232,7 @@ export async function giveStar(i, at, r, center) {
   const dir = V(p.x - center[0], 0, p.z - center[1]); if (dir.length() < 1) dir.set(-center[0], 0, -center[1]); dir.normalize(); cine([p.x + dir.x * 7, p.y + 1.5, p.z + dir.z * 7], [p.x, p.y + 1, p.z], 1.1); gsap.to(st.scale, { x: 1.3, y: 1.3, z: 1.3, duration: 0.9, ease: 'back.out(3)' }); await tween(st.position, { y: p.y + 2.2, duration: 1.2, ease: 'power2.out' });
   audio.layers(i + 1); big('Плюс звезда!'); sfx('fanfare'); const w = U.uWaves.value[i + 1]; w.set(center[0], center[1], 0, 1); sfx('wave'); g.cam.shake = 0.5; fx.burst({ p: st.position, n: 160, sp: 16, colors: ['#ffd76a', '#fff', '#ff9ad0', '#8fe3ff'], life: 1.8, size: 0.7, drag: 1.6 });
   const out = V(-center[0], 0, -center[1]).normalize(), side = i === 2 ? 1 : 0; cine([center[0] + out.x * 31 + side * 6, 29, center[1] + out.z * 31], [center[0], 3, center[1]], 2.6, 'power2.out'); tween(w, { z: r, duration: 3.6, ease: 'power1.out' }).then(() => tween(w, { w: 0, duration: 0.8 }));
-  g.done[i] = 1; if (i === 1) W.factoryOn = true; gsap.to(sky.u.uMagic, { value: 0.15 + (g.stars + 1) * 0.14, duration: 3 }); await wait(3.1); spinT(); scene.remove(st); await flyStar(st.position); g.stars++; h.v.set(0, 0, 0); follow(); await wait(0.3); g.busy = false; g.uiHide = false;
+  g.done[i] = 1; report(); if (i === 1) W.factoryOn = true; gsap.to(sky.u.uMagic, { value: 0.15 + (g.stars + 1) * 0.14, duration: 3 }); await wait(3.1); spinT(); scene.remove(st); await flyStar(st.position); g.stars++; h.v.set(0, 0, 0); follow(); await wait(0.3); g.busy = false; g.uiHide = false;
 }
 async function flyStar(p) { const el = document.createElement('div'); el.className = 'fly'; el.innerHTML = `<svg viewBox="-50 -50 100 100" fill="url(#sg)" stroke="#fff3b0" stroke-width="3">${ICON.star}</svg>`; document.body.append(el); const s = project(p), r = starSpans[g.stars].getBoundingClientRect(), o = { x: clamp(s.x, 40, innerWidth - 40), y: clamp(s.y, 40, innerHeight - 40), r: 0 }; const u = () => (el.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.r}deg)`); u(); await tween(o, { x: r.x + r.width / 2, y: r.y + r.height / 2, r: 360, duration: 0.85, ease: 'power2.in', onUpdate: u }); el.remove(); starSpans[g.stars].classList.add('on'); sfx('right'); }
 
@@ -278,7 +278,7 @@ $('snd').onclick = () => { audio.init(); audio.setMuted(!audio.muted); $('snd').
 $('vol').oninput = (e) => { audio.setVolume(e.target.value / 100); store.set('nf-v', e.target.value); };
 $(Q.low ? 'qLo' : 'qHi').classList.add('on'); const setQ = (q) => () => { if ((q === 'low') === Q.low) return; store.set('nf-q', q); if (g.stars === 0 || $('qHi').dataset.sure === q) location.reload(); else { $('qHi').dataset.sure = q; $('help').innerHTML = '<li>Картинка сменится после перезапуска, игра начнётся сначала. Нажми ещё раз, чтобы подтвердить.</li>'; } }; $('qHi').onclick = setQ('high'); $('qLo').onclick = setQ('low');
 $('help').innerHTML = touch ? '<li>Коснись снега: герой добежит сам</li><li>Веди пальцем: бег, как джойстиком</li><li>Коснись жителя: полетит снежок</li><li>Коснись значка задания: дорогу найдём сами</li>' : `<li><kbd>Мышь</kbd>зажми на снегу, и герой побежит за курсором</li><li><kbd>Клик</kbd>по жителю: снежок, по значку: добежит сам</li><li><kbd>${CMD}</kbd>бежать к ближайшей цели</li><li><kbd>← ↑ ↓ →</kbd>тоже бег</li><li><kbd>Пробел</kbd>прыжок</li><li><kbd>Правая кнопка</kbd>поворот камеры</li>`;
-document.addEventListener('visibilitychange', () => { if (document.hidden) audio.suspend(); else if (!paused) audio.resume(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.suspend(); if (!run.done) report(); } else if (!paused) audio.resume(); });
 document.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && e.target.closest?.('.btn,.round')) sfx('hover', { v: 0.4 }); });
 
 // ================= the cursor, sparks =================
@@ -291,11 +291,20 @@ addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; 
 setInterval(() => { if (touch || g.mode !== 'play' || !g.ptr) return; let on = !!g.onTap; if (!g.quest) { const p = {}; for (const n in actors) { if (n === 'hero' || n === 'team' || n === 'balloon' || n === 'hat') continue; const a = actors[n]; if (a.group.position.distanceTo(g.hero.p) > 28) continue; project(tmp.copy(a.group.position).setY(a.group.position.y + (a.height || 1.6) * 0.55), p); if (!p.behind && Math.hypot(p.x - g.ptr.x, p.y - g.ptr.y) < 70) on = true; } } document.body.classList.toggle('aim', on); }, 120);
 const setTalk = (on) => { audio.talk = on; if (!on) audio.hush(); store.set('nf-t', on ? 1 : 0); $('tOn').classList.toggle('on', on); $('tOff').classList.toggle('on', !on); }; $('tOn').onclick = () => setTalk(true); $('tOff').onclick = () => setTalk(false); setTalk(store.get('nf-t') !== '0');
 
+// ================= results for the author =================
+// Only on the public site, and the title screen says so: name, progress and score, one record per play.
+const REPORT = location.hostname === 'mikhailmsh.github.io' ? 'https://fabrika-chudes-2027.netlify.app/api/run' : null;
+const run = { id: Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => (b % 36).toString(36)).join(''), seq: 0, last: '' }; const PLACE = { snowman: 'Снеговик', gift: 'Фабрика', crystal: 'Мелодия', sleigh: 'Сани', meme: 'Мемы', tree: 'Ёлка' };
+export function report(extra = {}) {
+  Object.assign(run, extra); if (!REPORT || !run.on) return; const body = JSON.stringify({ id: run.id, seq: ++run.seq, name: g.name, stars: g.done.filter(Boolean).length, last: run.last, done: !!run.done, fate: run.fate || '', time: Math.round(g.playTime), memes: g.st.meme, notes: g.st.note, hits: g.hits || 0, gifts: g.gifts, phone: touch });
+  fetch(REPORT, { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => {}); // the game never waits for it
+}
+
 // ================= flow =================
 const titleShot = () => (portrait() ? { p: [0, 74, 372], t: [0, -4, 0], s: [0, 0.2] } : { p: [0, 80, 318], t: [0, 2, 0], s: [-0.2, 0] });
 function title() { g.mode = 'title'; const w = U.uWaves.value[0]; w.set(0, 0, 220, 0); setInside(0); const s = titleShot(), c = g.cam; c.mode = 'cine'; c.pos.set(...s.p); c.tgt.set(...s.t); c.shift = s.s; for (const b of beacons) b.gr.visible = false; g.titleOrb = onTick(() => { const q = titleShot(), a = Math.sin(g.t * 0.12) * 0.22; c.shift = q.s; c.pos.set(Math.sin(a) * q.p[2], q.p[1] + Math.sin(g.t * 0.3) * 4, Math.cos(a) * q.p[2]); }); $('title').hidden = false; $('name').value = store.get('nf-n') || ''; $('snd').hidden = false; $('loader').classList.add('out'); document.body.classList.remove('loading'); audio.music('title'); }
 async function start() {
-  if (g.mode !== 'title') return; g.mode = 'intro'; setTimeout(async () => { const first = clip('ded', 'Хо-хо! Наконец-то! Ты и есть наш герой!'); if (first) audio.preload(first); for (const id of CLIPS) { if (!audio.talk) break; try { await (await fetch(`./voice/${id}.mp3`)).arrayBuffer(); } catch { break; } } }, 600); g.name = $('name').value.replace(/\s+/g, ' ').trim().slice(0, 16); store.set('nf-n', g.name); $('name').blur(); audio.init(); sfx('click'); gsap.to($('title'), { opacity: 0, duration: 0.5, onComplete: () => ($('title').hidden = true) }); g.titleOrb(); const c = g.cam; const sh = { x: c.shift[0], y: c.shift[1] }; gsap.to(sh, { x: 0, y: 0, duration: 1, onUpdate: () => (c.shift = [sh.x, sh.y]) });
+  if (g.mode !== 'title') return; g.mode = 'intro'; setTimeout(async () => { const first = clip('ded', 'Хо-хо! Наконец-то! Ты и есть наш герой!'); if (first) audio.preload(first); for (const id of CLIPS) { if (!audio.talk) break; try { await (await fetch(`./voice/${id}.mp3`)).arrayBuffer(); } catch { break; } } }, 600); g.name = $('name').value.replace(/\s+/g, ' ').trim().slice(0, 16); store.set('nf-n', g.name); $('name').blur(); report({ on: true }); audio.init(); sfx('click'); gsap.to($('title'), { opacity: 0, duration: 0.5, onComplete: () => ($('title').hidden = true) }); g.titleOrb(); const c = g.cam; const sh = { x: c.shift[0], y: c.shift[1] }; gsap.to(sh, { x: 0, y: 0, duration: 1, onUpdate: () => (c.shift = [sh.x, sh.y]) });
   // shake the globe
   await cine([0, 70, portrait() ? 340 : 290], [0, 0, 0], 0.9); sfx('shake'); audio.music(null); const o = { a: 0 }; gsap.to(snow.u.uSwirl, { value: 1.6, duration: 1.1, ease: 'power2.in' }); await tween(o, { a: 1, duration: calm ? 0.6 : 1.5, ease: 'none', onUpdate: () => { const k = Math.sin(o.a * Math.PI) * (calm ? 0.02 : 0.11), s = Math.sin(o.a * 34) * k; globe.rotation.z = s; world3.rotation.z = s; c.tgt.x = Math.sin(o.a * 34 + 1) * k * 40; } }); globe.rotation.z = world3.rotation.z = 0;
   // lights go out, the stars escape

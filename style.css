@@ -180,3 +180,4 @@ html,body,#view{cursor:var(--cur,auto)}button,.mk,#dialog,input[type=range],.aim
 #gift.box{background:rgba(28,6,40,.88)}#gift{background:rgba(28,6,40,.74)}
 #gFig{aspect-ratio:auto;max-height:420px;width:auto;max-width:100%;margin:auto}#gcard figure{width:100%}#gWhy i{display:block;margin-top:3px;font-size:14px;font-weight:700;font-style:normal;color:#8a5a68}#gWhy i::before{content:"Почему: "}#gWhy b{color:#0b7a55}
 #opts.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#opts.quiz .btn{padding-inline:12px}
+#title .note{display:block;font-size:13px;font-weight:600;color:#f3d9c4;opacity:.85}

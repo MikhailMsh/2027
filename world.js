@@ -3,7 +3,7 @@ import { THREE, U, Kit, G, MATS, mat, xf, rng, fbm, noise, smooth, lerp, clamp, 
 
 export const SPOT = {
   tree: [0, 0], spawn: [0, 39], ded: [3.6, 32], house: [25, 45], pad: [39, 30], factory: [50, -5], yard: [35, -5],
-  castle: [0, -57], crystals: [0, -41], pond: [-33, -29], snowman: [-42, 11], portalA: [-25, 41], portalB: [21, -47], goat: [-59, -8],
+  castle: [0, -57], crystals: [0, -41], pond: [-33, -29], snowman: [-42, 11], portalA: [-25, 41], portalB: [21, -47], goat: [-17.6, -21.2],
 };
 const FLATS = [[0, 0, 27, 0], [0, 36, 12, 0], [27, 41, 17, 0.5], [44, -5, 18, 0.3], [0, -50, 17, 3], [-33, -29, 12, -0.2], [-42, 11, 14, 0.6], [-25, 41, 4, 0.8], [21, -47, 4, 2.6]];
 export const WALK_R = 65;
@@ -168,9 +168,9 @@ export function makeWorld(scene, q) {
   { const [px, pz] = SPOT.pond, y = -0.05, geo = new THREE.CircleGeometry(12.2, 48); W.pondR = 11.6;
     const iceShader = { name: 'Ice', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, uWaves: U.uWaves, uTime: U.uTime },
       vertexShader: 'uniform mat4 textureMatrix; varying vec4 vU; varying vec3 vW; void main(){ vU = textureMatrix*vec4(position,1.); vW=(modelMatrix*vec4(position,1.)).xyz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `uniform sampler2D tDiffuse; uniform vec4 uWaves[6]; varying vec4 vU; varying vec3 vW; vec2 h2(vec2 p){ return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5); }
+      fragmentShader: `uniform sampler2D tDiffuse; uniform vec4 uWaves[7]; varying vec4 vU; varying vec3 vW; vec2 h2(vec2 p){ return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5); }
         float vor(vec2 x){ vec2 n=floor(x),f=fract(x); float a=8.,b=8.; for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){ vec2 g=vec2(i,j); float d=length(g+h2(n+g)-f); if(d<a){b=a;a=d;}else b=min(b,d);} return b-a; }
-        void main(){ vec2 p=vW.xz; float cr=smoothstep(.05,.0,vor(p*.34))*.7+smoothstep(.05,0.,vor(p*.9+4.))*.25; vec2 o=(h2(floor(p*9.))-.5)*.006; vec4 u=vU; u.xy+=(o+cr*.01)*u.w; vec3 r=texture2DProj(tDiffuse,u).rgb; float l=0.; for(int i=0;i<6;i++) l=max(l,smoothstep(uWaves[i].z,uWaves[i].z-5.,length(p-uWaves[i].xy)));
+        void main(){ vec2 p=vW.xz; float cr=smoothstep(.05,.0,vor(p*.34))*.7+smoothstep(.05,0.,vor(p*.9+4.))*.25; vec2 o=(h2(floor(p*9.))-.5)*.006; vec4 u=vU; u.xy+=(o+cr*.01)*u.w; vec3 r=texture2DProj(tDiffuse,u).rgb; float l=0.; for(int i=0;i<7;i++) l=max(l,smoothstep(uWaves[i].z,uWaves[i].z-5.,length(p-uWaves[i].xy)));
           float V=pow(1.-abs(normalize(cameraPosition-vW).y),2.); vec3 b=mix(vec3(.12,.2,.36),vec3(.06,.36,.62),l); vec3 c=mix(b,r,.38+.45*V)+cr*vec3(.35,.5,.6)*.55; float e=length(p-vec2(${px.toFixed(1)},${pz.toFixed(1)})); gl_FragColor=vec4(mix(c,vec3(.62,.72,.95),smoothstep(10.2,12.,e)*.8),1.); }` };
     let m; if (q.reflect) { m = new THREE.Reflector(geo, { textureWidth: 640, textureHeight: 640, clipBias: 0.02, multisample: 0, shader: iceShader }); m.getRenderTarget().texture.type = THREE.HalfFloatType; } else { geo.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(geo.attributes.position.count * 3).map((_, i) => [0.3, 0.62, 0.9][i % 3]), 3)); m = new THREE.Mesh(geo, mat({ ...MATS.gloss, rough: 0.06 })); m.receiveShadow = true; }
     m.rotation.x = -Math.PI / 2; m.position.set(px, y + 0.03, pz); add(m); W.pond = m; const k = new Kit(); for (let i = 0; i < 34; i++) { const a = (i / 34) * TAU, r = 12.4 + R() * 0.8; k.add(G.sph(1 + R() * 0.6, 10, 7), SNOW, { p: [px + Math.cos(a) * r, -0.1, pz + Math.sin(a) * r], s: [1.1, 0.36, 1.1] }, 'snow'); } add(k.build()); }

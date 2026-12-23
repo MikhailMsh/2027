@@ -6,7 +6,7 @@ export { THREE };
 // uWaves[i] = (x, z, radius, 0): inside the radius the world is alive and colourful, outside it is frozen.
 export const U = {
   uTime: { value: 0 },
-  uWaves: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, -20, 0)) },
+  uWaves: { value: Array.from({ length: 7 }, () => new THREE.Vector4(0, 0, -20, 0)) },
 };
 
 // ---------- maths ----------
@@ -53,11 +53,11 @@ export function mat(o = {}) {
         vWP = (modelMatrix * wq).xyz; }`);
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
-        varying vec3 vWP; uniform float uTime; uniform vec4 uWaves[6]; float gLife, gEdge;
+        varying vec3 vWP; uniform float uTime; uniform vec4 uWaves[7]; float gLife, gEdge;
         float h31(vec3 p){ p = fract(p * vec3(.1031,.1030,.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
         void lifeAt(vec3 p){ gLife = 0.; gEdge = 0.;
           float w = sin(p.x*.9 + p.y*1.3) * .5 + sin(p.z*1.1 - p.y) * .5;
-          for (int i = 0; i < 6; i++) { float d = length(p.xz - uWaves[i].xy) + w * .8; float r = uWaves[i].z;
+          for (int i = 0; i < 7; i++) { float d = length(p.xz - uWaves[i].xy) + w * .8; float r = uWaves[i].z;
             gLife = max(gLife, smoothstep(r, r - 5., d)); gEdge = max(gEdge, exp(-pow((d - r + 1.) * .7, 2.)) * uWaves[i].w); } }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         ${o.life ? `lifeAt(vWP);

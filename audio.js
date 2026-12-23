@@ -583,7 +583,7 @@ const SCORES = {
       box: { inst: 'musicbox', g: 0.5, pan: 0.08, wet: 0.45 }, low: { inst: 'celesta', g: 0.24, pan: -0.25, wet: 0.35 },
       bass: { inst: 'bass', g: 0.42, wet: 0.1 }, harp: { inst: 'harp', g: 0.24, pan: -0.4, wet: 0.45 },
       str: { inst: 'strings', g: 0.3, pan: -0.1, wet: 0.4 }, vln: { inst: 'violins', g: 0.36, pan: -0.2, wet: 0.45 },
-      flute: { inst: 'flute', g: 0.2, pan: 0.3, wet: 0.45 }, choir: { inst: 'choir', g: 0.26, wet: 0.6 },
+      flute: { inst: 'flute', g: 0.2, pan: 0.3, wet: 0.45 }, choir: { inst: 'choir', g: 0.06, wet: 0.6 },
       glock: { inst: 'glock', g: 0.16, pan: 0.45, wet: 0.6 }, sleigh: { inst: 'sleigh', g: 0.13, pan: 0.35, wet: 0.3 } } });
     const A1 = 'F#5:2 A5:1 | E5:2 A5:1 | D5:1 F#5 A5 | B5:2 A5:1 | A5 F#5 D5 | G5:2 F#5:1 | E5:3 | E5:1 F#5 G5';
     const A2 = 'F#5:2 A5:1 | E5:2 A5:1 | D5:1 F#5 A5 | D6:2 B5:1 | B5 G5 E5 | C#5 E5 G5 | F#5 E5 D5 | D5:3';
@@ -621,7 +621,7 @@ const SCORES = {
       box: { inst: 'musicbox', g: 0.26, pan: 0.2, wet: 0.45, layer: 3 }, twirl: { inst: 'celesta', g: 0.15, pan: -0.4, wet: 0.5, layer: 3 },
       horn: { inst: 'horn', g: 0.26, pan: -0.3, wet: 0.45, layer: 4 }, kick: { inst: 'kick', g: 0.32, wet: 0.05, layer: 4 },
       brush: { inst: 'brush', g: 0.26, pan: 0.1, wet: 0.2, layer: 4 }, vln: { inst: 'violins', g: 0.3, pan: -0.2, wet: 0.4, layer: 5 },
-      brass: { inst: 'brass', g: 0.16, pan: 0.25, wet: 0.4, layer: 5 }, choir: { inst: 'choir', g: 0.2, wet: 0.55, layer: 5 },
+      brass: { inst: 'brass', g: 0.16, pan: 0.25, wet: 0.4, layer: 5 }, choir: { inst: 'choir', g: 0.06, wet: 0.55, layer: 5 },
       timp: { inst: 'timp', g: 0.36, pan: 0.1, wet: 0.35, layer: 5 }, glock: { inst: 'glock', g: 0.15, pan: 0.4, wet: 0.5, layer: 5 } } });
     const pA = 'Em C G D/F# Em C Am7 B7', pA2 = 'Em C G D/F# C D7 G G', pB = 'C D Bm Em C A7/C# D B7';
     const form = [pA, pA2, pB, pA2];
@@ -700,7 +700,7 @@ const SCORES = {
   // Memory game: only air, so that the four crystal notes stay clear. Every chord contains or agrees with C F G A.
   melody() {
     const s = new Score('melody', { bpm: 60, bar: 8, key: -2, channels: {
-      air: { inst: 'air', g: 0.2, wet: 0.7 }, choir: { inst: 'choir', g: 0.07, wet: 0.8 }, low: { inst: 'strings', g: 0.09, wet: 0.5 } } });
+      air: { inst: 'air', g: 0.2, wet: 0.7 }, choir: { inst: 'choir', g: 0.03, wet: 0.8 }, low: { inst: 'strings', g: 0.09, wet: 0.5 } } });
     const prog = 'Fadd9 Dm7 Bbmaj7 Fadd9/C';
     s.pad('air', 0, prog, { center: 60, v: 0.6, legato: 1.05 }).pad('choir', 0, prog, { center: 57, v: 0.6, max: 3 });
     s.comp('low', 0, prog, [[0, 'r', 7.8, 0.8]], { low: 41 });
@@ -713,7 +713,7 @@ const SCORES = {
       cel: { inst: 'celesta', g: 0.34, pan: 0.2, wet: 0.4 }, bell: { inst: 'glock', g: 0.22, pan: 0.35, wet: 0.45 },
       spic: { inst: 'spic', g: 0.5, pan: -0.25, wet: 0.3 }, vln: { inst: 'violins', g: 0.34, pan: -0.15, wet: 0.4 },
       str: { inst: 'strings', g: 0.27, wet: 0.4 }, bass: { inst: 'bass', g: 0.44, wet: 0.08 }, cello: { inst: 'spic', g: 0.5, pan: 0.2, wet: 0.25 },
-      brass: { inst: 'brass', g: 0.26, pan: 0.2, wet: 0.4 }, horn: { inst: 'horn', g: 0.3, pan: -0.25, wet: 0.45 }, choir: { inst: 'choir', g: 0.26, wet: 0.6 },
+      brass: { inst: 'brass', g: 0.26, pan: 0.2, wet: 0.4 }, horn: { inst: 'horn', g: 0.3, pan: -0.25, wet: 0.45 }, choir: { inst: 'choir', g: 0.06, wet: 0.6 },
       taiko: { inst: 'taiko', g: 0.34, wet: 0.25 }, snare: { inst: 'snare', g: 0.14, pan: 0.1, wet: 0.25 }, timp: { inst: 'timp', g: 0.4, wet: 0.35 },
       sleigh: { inst: 'sleigh', g: 0.14, pan: 0.4, wet: 0.2 }, crash: { inst: 'crash', g: 0.2, wet: 0.4 }, swell: { inst: 'swell', g: 0.22, wet: 0.4 } } });
     const cell = 'Bb4:1 A4:.5 Bb4 G4:1 |', four = cell.repeat(4), hi = 'D5:1 C5:.5 D5 Bb4:1 |'.repeat(4);
@@ -767,7 +767,7 @@ const SCORES = {
     const s = new Score('tree', { bpm: 108, bar: 4, key: -2, channels: {
       box: { inst: 'musicbox', g: 0.44, pan: 0.1, wet: 0.4 }, flute: { inst: 'flute', g: 0.32, pan: 0.15, wet: 0.35 }, clar: { inst: 'clarinet', g: 0.2, pan: -0.25, wet: 0.35 },
       harp: { inst: 'harp', g: 0.28, pan: -0.35, wet: 0.35 }, pizz: { inst: 'pizz', g: 0.32, pan: -0.2, wet: 0.25 }, bass: { inst: 'bass', g: 0.44, wet: 0.08 },
-      str: { inst: 'strings', g: 0.33, wet: 0.4 }, vln: { inst: 'violins', g: 0.36, pan: -0.15, wet: 0.4 }, choir: { inst: 'choir', g: 0.22, wet: 0.55 },
+      str: { inst: 'strings', g: 0.33, wet: 0.4 }, vln: { inst: 'violins', g: 0.36, pan: -0.15, wet: 0.4 }, choir: { inst: 'choir', g: 0.05, wet: 0.55 },
       glock: { inst: 'glock', g: 0.18, pan: 0.35, wet: 0.45 }, sleigh: { inst: 'sleigh', g: 0.17, pan: 0.35, wet: 0.2 }, brush: { inst: 'brush', g: 0.2, wet: 0.15 } } });
     const tune = 'C4:1 | A4 A4 G4 A4 | F4 C4 C4 C4 | A4 A4 Bb4 G4 | C5:3 C4:1 | D4 D4 Bb4 Bb4 | A4 G4 F4 C4 | A4 A4 G4 A4 | F4:3';
     const third = 'F4:2 E4 | C4:3 -:1 | F4:2 E4 | E4:3 -:1 | D4:2 F4 | C4:2 D4 | F4 E4 | C4:3';           // inner voice
@@ -794,9 +794,9 @@ const SCORES = {
 
   // "We Wish You a Merry Christmas" (traditional), 3/4: G major, then up a tone to A.
   finale() {
-    const s = new Score('finale', { bpm: 152, bar: 3, key: 0, human: 0.7, channels: {
+    const s = new Score('finale', { bpm: 140, bar: 3, key: 0, human: 0.7, channels: {
       brass: { inst: 'brass', g: 0.28, pan: 0.12, wet: 0.4 }, horn: { inst: 'horn', g: 0.26, pan: -0.3, wet: 0.45 }, vln: { inst: 'violins', g: 0.3, pan: -0.2, wet: 0.4 },
-      str: { inst: 'strings', g: 0.27, wet: 0.4 }, choir: { inst: 'choir', g: 0.3, wet: 0.6 }, bell: { inst: 'glock', g: 0.26, pan: 0.3, wet: 0.45 },
+      str: { inst: 'strings', g: 0.27, wet: 0.4 }, choir: { inst: 'choir', g: 0, wet: 0.6 }, bell: { inst: 'glock', g: 0.26, pan: 0.3, wet: 0.45 },
       cel: { inst: 'celesta', g: 0.24, pan: -0.3, wet: 0.4 }, flute: { inst: 'flute', g: 0.2, pan: 0.25, wet: 0.4 }, bass: { inst: 'bass', g: 0.46, wet: 0.1 }, cello: { inst: 'spic', g: 0.34, pan: 0.2, wet: 0.3 },
       timp: { inst: 'timp', g: 0.46, wet: 0.35 }, snare: { inst: 'snare', g: 0.16, pan: 0.1, wet: 0.25 }, kick: { inst: 'kick', g: 0.34 },
       sleigh: { inst: 'sleigh', g: 0.2, pan: 0.35, wet: 0.2 }, crash: { inst: 'crash', g: 0.24, wet: 0.4 }, swell: { inst: 'swell', g: 0.24, wet: 0.4 } } });
@@ -1132,6 +1132,8 @@ function wake() {
 // a context needs a moment to start: let the very click that woke it be heard
 const audible = () => engine && !hidden && (engine.ctx.state === 'running' || performance.now() - wokenAt < 400);
 
+const clips = new Map();
+const duck = (v) => withEngine(() => { const t = engine.ctx.currentTime; for (const g of [engine.musicDry.gain, engine.musicWet.gain]) g.setTargetAtTime(v, t, 0.12); });
 export const audio = {
   muted: false,
 
@@ -1171,6 +1173,17 @@ export const audio = {
   sfx(name, options) { if (audible()) safely(() => engine.sfx(name, options)); },
   note(i, v = 1) { if (audible()) safely(() => engine.note(i, v)); },
   voice(kind) { if (audible()) safely(() => engine.voice(kind)); },
+
+  // recorded lines: one at a time, the music steps back while somebody speaks
+  talk: true,
+  async speak(url, v = 1) {
+    this.hush(); if (!this.talk || !audible()) return; const token = (this.token = {});
+    try { let b = clips.get(url); if (!b) { b = await engine.ctx.decodeAudioData(await (await fetch(url)).arrayBuffer()); clips.set(url, b); } if (this.token !== token || !audible()) return;
+      const s = engine.ctx.createBufferSource(), g = engine.ctx.createGain(); s.buffer = b; g.gain.value = v; s.connect(g); g.connect(engine.sfxDry); s.start(); this.clip = { s, g }; duck(0.42); s.onended = () => { if (this.clip?.s === s) { this.clip = null; duck(1); } };
+    } catch { /* a missing clip is not a reason to stop the game */ }
+  },
+  hush() { this.token = null; const c = this.clip; if (!c) return; this.clip = null; safely(() => { const t = engine.ctx.currentTime; c.g.gain.setTargetAtTime(0, t, 0.03); c.s.stop(t + 0.15); duck(1); }); },
+  preload(url) { if (engine && this.talk && !clips.has(url)) fetch(url).then((r) => r.arrayBuffer()).then((a) => engine.ctx.decodeAudioData(a)).then((b) => clips.set(url, b)).catch(() => {}); },
 
   /** For debugging: voices, renders, memory. */
   get stats() { return engine ? { ...engine.stats, voices: engine.voices.size, state: engine.ctx.state, track: engine.track && engine.track.name } : null; },

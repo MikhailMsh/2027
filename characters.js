@@ -273,8 +273,8 @@ function npc(o) {
 const P3 = (group, m) => { group.updateMatrixWorld(true); return m; };
 
 // ═════════════════════════ HERO «Лучик» ═════════════════════════
-export function makeHero() {
-  const R = new Rig(), g = R.group, SK = '#ffd0ae', RED = '#e3202f', EM = '#2b55d9', HON = '#b4552a';
+export function makeHero({ hat: hatC = '#e3202f', coat: coatC = '#2b55d9', trim: trimC = '#1b3a9c' } = {}) {
+  const R = new Rig(), g = R.group, SK = '#ffd0ae', RED = hatC, EM = coatC, HON = '#b4552a';
   const root = R.j(null), hips = R.j(root, [0, 0.36, 0]), spine = R.j(hips, [0, 0.13, 0], true), chestK = { axis: 1, sgn: 1, js: [hips, spine], s: [-1, 0.13], h: 0.12 };
   // coat ----------------------------------------------------------------
   const k = R.kit(hips, chestK);
@@ -287,7 +287,7 @@ export function makeHero() {
   for (let i = 0; i < 22; i++) k.add(LUMP[1], '#ffd98a', coat.at((i / 22) * TAU + 0.14, 0.133, 0.02, 0.0055), 'soft');
   within(k, coat.at(0, 0.115, 0.026), () => { k.add(G.tor(0.043, 0.011, 4, 6), GOLD, { r: [0, 0, PI / 4], s: [1.15, 1.15, 1] }, 'metal'); k.add(G.star(0.024, 0.012, 0.008), GOLD, {}, 'metal'); });
   for (const y of [0.2, 0.265]) for (const s of [-1, 1]) { const M = coat.at(s * 0.2, y, 0.012, 0.024); k.add(G.sph(1, 10, 7), GOLD, M.clone().scale(V(1, 1, 0.55)), 'metal'); k.add(G.tor(0.9, 0.18, 12, 5), GOLD, M, 'metal'); }
-  k.add(G.tube([-0.14, -0.02, 0.06, 0.16, 0.24, 0.3].map((y) => coat.pt(0, y, 0.004)), 0.005, 12, 4), '#1b3a9c', {}, 'soft');
+  k.add(G.tube([-0.14, -0.02, 0.06, 0.16, 0.24, 0.3].map((y) => coat.pt(0, y, 0.004)), 0.005, 12, 4), trimC, {}, 'soft');
   for (const s of [-1, 1]) within(k, coat.at(s * 0.95, 0.018, 0.004), () => { k.add(G.box(0.12, 0.085, 0.026, 0.03), shade(EM, -0.035).getStyle(), {}, 'soft'); k.add(G.box(0.128, 0.03, 0.04, 0.015), '#ffe9cf', { p: [0, 0.036, 0] }, 'soft'); flake(k, orient([0, -0.012, 0.014], [0, 0, 1], 0.021), GOLD, 'soft', 0.11, false); });
   flake(k, coat.at(PI, 0.02, 0.01, 0.052), '#ffe9b8', 'soft', 0.09); flake(k, coat.at(PI, 0.235, 0.008, 0.045), GOLD, 'soft', 0.1);
   // legs: valenki ---------------------------------------------------------

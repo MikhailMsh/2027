@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Новогодняя фабрика чудес</title>
-<meta name="claude:search" content="Новогодняя 3D-игра-поздравление на русском языке. Игрок ныряет внутрь стеклянного снежного шара, бегает гномом Лучиком по зимнему городку, выполняет пять заданий и возвращает миру краски, а в финале получает салют и поздравление с Новым годом. Christmas and New Year 3D browser adventure game, snow globe, Three.js.">
+<meta name="claude:search" content="Новогодняя 3D-игра-поздравление на русском языке. Игрок ныряет внутрь стеклянного снежного шара, бегает по зимнему городку, угадывает старые мемы, выполняет шесть заданий и возвращает миру краски, а в финале получает салют и поздравление с Новым годом. Christmas and New Year 3D browser adventure game, snow globe, Three.js.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a0b2e">
 <link rel="stylesheet" href="./style.css">
@@ -22,8 +22,8 @@
   <h1><span>Новогодняя</span><b>Фабрика чудес</b></h1>
   <p>Подарок моим коллегам и друзьям. Встряхни шар и загляни внутрь: там снежки, чудеса и ни одного созвона.</p>
   <label for="name">Как тебя зовут? Подарок внутри именной<input id="name" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Твоё имя"></label>
+  <div id="look" role="group" aria-label="Цвет твоего героя"></div>
   <button class="btn big" id="start">Встряхнуть шар</button>
-  <small>Лучше всего со звуком</small>
 </section>
 
 <div id="hud" hidden>
@@ -60,6 +60,7 @@
     <h2>Привал у камина</h2>
     <label for="vol">Громкость<input type="range" id="vol" min="0" max="100" value="80"></label>
     <div class="seg" role="group" aria-label="Качество картинки"><span>Картинка</span><button id="qHi">Красивее</button><button id="qLo">Быстрее</button></div>
+    <div class="seg" role="group" aria-label="Голоса персонажей"><span>Голоса</span><button id="tOn">Включены</button><button id="tOff">Выключены</button></div>
     <ul id="help"></ul>
     <button class="btn" id="resume">Продолжить</button>
     <button class="btn ghost" id="restart">Начать сначала</button>
@@ -76,18 +77,23 @@
 </section>
 
 <section id="gift" hidden>
+  <button id="gbox" aria-label="Потрясти коробку"><svg viewBox="0 0 200 200"><g id="glid"><path d="M100 52C60 50 52 8 80 10c18 2 20 42 20 42s2-40 20-42c28-2 20 40-20 42z" fill="#ffcf57" stroke="#d98a12" stroke-width="4"/><rect x="18" y="52" width="164" height="38" rx="9" fill="#ff4a62"/><rect x="84" y="52" width="32" height="38" fill="#ffcf57"/></g><rect x="28" y="90" width="144" height="98" rx="9" fill="#e0263f"/><rect x="28" y="90" width="144" height="16" fill="#a80f2a" opacity=".5"/><rect x="84" y="90" width="32" height="98" fill="#ffcf57"/></svg><b id="gtap">Потряси меня!</b></button>
   <article id="gcard">
     <svg class="bow" viewBox="-60 -40 120 70" aria-hidden="true"><path d="M0 0C-20-44-62-34-54-8-48 12-16 10 0 0zM0 0C20-44 62-34 54-8 48 12 16 10 0 0z" fill="#e8233f" stroke="#ffcf57" stroke-width="3"/><path d="M-4 4-22 30l12-2 6-22zM4 4l18 26-12-2-6-22z" fill="#c4112f"/><circle r="9" fill="#ff5a70" stroke="#ffcf57" stroke-width="3"/></svg>
-    <small>Именной подарок на 2027 год</small>
+    <small>Волшебная ушанка решила</small>
     <h2 id="gName"></h2>
-    <p class="lead">Твоя суперсила года</p>
+    <p class="lead">Твой факультет</p>
     <h3 id="gPow"></h3>
     <p id="gDesc"></p>
+    <figure><img id="gFig" alt="Коллекционная фигурка твоего героя"><figcaption id="gCap"></figcaption></figure>
+    <h4>Ушанка всё видела</h4>
+    <ul id="gWhy"></ul>
+    <h4>Твои купоны на 2027</h4>
+    <ul id="gCoup"></ul>
     <dl><div><dt>Талисман</dt><dd id="gTal"></dd></div><div><dt>Девиз</dt><dd id="gMot"></dd></div></dl>
     <p id="gThx"></p>
-    <small>Действует весь 2027 год. Обновления приходят сами, перезагрузка не нужна.</small>
   </article>
-  <div class="row"><button class="btn" id="gBack">Спасибо!</button><button class="btn ghost" id="again">Сыграть ещё раз</button></div>
+  <div class="row"><button class="btn" id="gShare">Поделиться в чате</button><button class="btn ghost" id="gBack">Спасибо!</button><button class="btn ghost" id="again">Сыграть ещё раз</button></div>
 </section>
 <script type="module" src="./game.js"></script>
 </body>

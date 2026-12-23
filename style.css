@@ -151,5 +151,5 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 @media (max-height:480px) and (orientation:landscape){.touch #keys{bottom:14px;left:38%;max-width:64vw;font-size:14px}}
 
 .mk{pointer-events:auto;cursor:pointer;touch-action:manipulation}.mk svg{transition:scale .15s}.mk:hover svg{scale:1.14}
-#replay{position:fixed;z-index:9;left:50%;bottom:calc(var(--b) + 16px);translate:-50% 0;font-size:15px;padding:12px 22px 14px}
+#replay{position:fixed;z-index:9;left:50%;bottom:calc(var(--b) + 72px);translate:-50% 0;font-size:15px;padding:12px 22px 14px}
 #keys:not([hidden]){z-index:7}

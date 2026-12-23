@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Новогодняя 3D-игра-поздравление на русском языке. Игрок ныряет внутрь стеклянного снежного шара, бегает по зимнему городку, угадывает старые мемы, выполняет шесть заданий и возвращает миру краски, а в финале получает салют и поздравление с Новым годом. Christmas and New Year 3D browser adventure game, snow globe, Three.js.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a0b2e">
-<link rel="stylesheet" href="./style.css?v=8b07d24a">
+<link rel="stylesheet" href="./style.css?v=f28595a0">
 </head>
 <body class="loading">
 <canvas id="view" aria-label="Трёхмерный новогодний городок"></canvas>
@@ -99,7 +99,7 @@
 <script>
 // Download everything first and show the real progress, then start the game from the cache.
 {
-  const v = '?v=8b07d24a', files = { 'vendor/three.js': 860, 'characters.js': 126, 'audio.js': 77, 'game.js': 72, 'quests.js': 66, 'world.js': 41, 'fx.js': 20, 'lib.js': 11, 'voice/index.js': 1 };
+  const v = '?v=f28595a0', files = { 'vendor/three.js': 860, 'characters.js': 126, 'audio.js': 77, 'game.js': 72, 'quests.js': 66, 'world.js': 41, 'fx.js': 20, 'lib.js': 11, 'voice/index.js': 1 };
   const bar = document.getElementById('loadBar'), text = document.getElementById('loadText'), retry = document.getElementById('retry'), total = Object.values(files).reduce((a, b) => a + b) * 1000; let got = 0;
   const fail = () => { if (window.READY) return; text.textContent = 'Связь замело снегом. Проверь интернет, и попробуем снова.'; retry.hidden = false; }; retry.onclick = () => location.reload();
   const slow = setTimeout(() => { text.textContent = 'Интернет сегодня на оленях. Ещё чуть-чуть…'; }, 9000);

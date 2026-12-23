@@ -1,7 +1,7 @@
 // The five quests and the finale.
-import { THREE, U, Kit, G, mat, MATS, clamp, lerp, damp, smooth, TAU, rng } from './lib.js?v=8b07d24a';
-import * as M from './game.js?v=8b07d24a';
-import { SPOT, groundY, textTex } from './world.js?v=8b07d24a';
+import { THREE, U, Kit, G, mat, MATS, clamp, lerp, damp, smooth, TAU, rng } from './lib.js?v=f28595a0';
+import * as M from './game.js?v=f28595a0';
+import { SPOT, groundY, textTex } from './world.js?v=f28595a0';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const R = Math.random;

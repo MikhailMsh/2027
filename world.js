@@ -1,5 +1,5 @@
 // The town inside the globe: terrain, buildings, trees, living props.
-import { THREE, U, Kit, G, MATS, mat, xf, rng, fbm, noise, smooth, lerp, clamp, TAU } from './lib.js';
+import { THREE, U, Kit, G, MATS, mat, xf, rng, fbm, noise, smooth, lerp, clamp, TAU } from './lib.js?v=9aac94dc';
 
 export const SPOT = {
   tree: [0, 0], spawn: [0, 39], ded: [3.6, 32], house: [25, 45], pad: [39, 30], factory: [50, -5], yard: [35, -5],
@@ -78,8 +78,8 @@ export function makeWorld(scene, q) {
   };
   const TOWN = [
     [17, 22, { c: '#e0394d', rc: '#6d2f49', sign: 'Пряники', w: 5.6 }], [-13, 25, { c: '#1f9d6b', rc: '#5b3a2a', two: true, w: 5, sign: 'Чайхана' }], [-23.5, 15, { c: '#f2a63a', rc: '#8a2f3b', w: 5 }],
-    [27, 10, { c: '#7d5be0', rc: '#3a2a66', two: true, w: 5 }], [-27, -4, { c: '#2d8fe0', rc: '#24386e', w: 5.4, sign: 'Бэкенд' }], [25, -20, { c: '#e85a8a', rc: '#5e2747', w: 5 }],
-    [-13, -25, { c: '#d8384a', rc: '#3b3560', two: true, w: 5 }], [13, -27, { c: '#26a6a0', rc: '#6d3a2c', w: 5.4, sign: 'Фронтенд' }], [-24, 26, { c: '#a35be0', rc: '#4c2a55', w: 4.6 }],
+    [27, 10, { c: '#7d5be0', rc: '#3a2a66', two: true, w: 5 }], [-27, -4, { c: '#2d8fe0', rc: '#24386e', w: 5.4, sign: 'Икра' }], [25, -20, { c: '#e85a8a', rc: '#5e2747', w: 5 }],
+    [-13, -25, { c: '#d8384a', rc: '#3b3560', two: true, w: 5 }], [13, -27, { c: '#26a6a0', rc: '#6d3a2c', w: 5.4, sign: 'Оливье' }], [-24, 26, { c: '#a35be0', rc: '#4c2a55', w: 4.6 }],
   ]; for (const t of TOWN) house(...t);
 
   // ---- plaza: lamps, garlands, benches, gifts ----

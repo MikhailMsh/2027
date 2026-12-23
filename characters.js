@@ -1,6 +1,6 @@
 // «Снежный шар» – all characters. Procedural models, skinned rigs (one draw call per material), procedural animation.
 // Conventions: metres, feet at y=0, faces +Z, character's own left hand is at +X.
-import { THREE, U, TAU, clamp, lerp, smooth, damp, rng, noise, mat, MATS, Kit, G } from './lib.js';
+import { THREE, U, TAU, clamp, lerp, smooth, damp, rng, noise, mat, MATS, Kit, G } from './lib.js?v=9aac94dc';
 
 // ───────────────────────── small helpers ─────────────────────────
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

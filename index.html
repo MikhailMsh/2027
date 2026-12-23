@@ -6,23 +6,23 @@
 <meta name="claude:search" content="Новогодняя 3D-игра-поздравление на русском языке. Игрок ныряет внутрь стеклянного снежного шара, бегает по зимнему городку, угадывает старые мемы, выполняет шесть заданий и возвращает миру краски, а в финале получает салют и поздравление с Новым годом. Christmas and New Year 3D browser adventure game, snow globe, Three.js.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a0b2e">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=9aac94dc">
 </head>
 <body class="loading">
 <canvas id="view" aria-label="Трёхмерный новогодний городок"></canvas>
 <div id="veil"></div>
 
 <section id="loader">
-  <svg class="flake" viewBox="-50 -50 100 100" aria-hidden="true"><g id="fl"></g></svg>
+  <svg class="flake" viewBox="-50 -50 100 100" aria-hidden="true"><g id="fl"><g transform="rotate(0)" stroke="#dff3ff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 0V-42M0-20-12-32M0-20 12-32M0-32-7-40M0-32 7-40"/></g><g transform="rotate(60)" stroke="#dff3ff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 0V-42M0-20-12-32M0-20 12-32M0-32-7-40M0-32 7-40"/></g><g transform="rotate(120)" stroke="#dff3ff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 0V-42M0-20-12-32M0-20 12-32M0-32-7-40M0-32 7-40"/></g><g transform="rotate(180)" stroke="#dff3ff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 0V-42M0-20-12-32M0-20 12-32M0-32-7-40M0-32 7-40"/></g><g transform="rotate(240)" stroke="#dff3ff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 0V-42M0-20-12-32M0-20 12-32M0-32-7-40M0-32 7-40"/></g><g transform="rotate(300)" stroke="#dff3ff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M0 0V-42M0-20-12-32M0-20 12-32M0-32-7-40M0-32 7-40"/></g></g></svg>
   <p id="loadText">Лепим сугробы…</p>
   <div class="bar"><i id="loadBar"></i></div>
+  <button class="btn" id="retry" hidden>Попробовать ещё раз</button>
 </section>
 
 <section id="title" hidden>
   <h1><span>Новогодняя</span><b>Фабрика чудес</b></h1>
-  <p>Подарок моим коллегам и друзьям. Встряхни шар и загляни внутрь: там снежки, чудеса и ни одного созвона.</p>
+  <p>Подарок моим коллегам и друзьям. Встряхни шар и загляни внутрь: там снежки, мемы, мандарины и чуть-чуть волшебства.</p>
   <label for="name">Как тебя зовут? Подарок внутри именной<input id="name" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Твоё имя"></label>
-  <div id="look" role="group" aria-label="Цвет твоего героя"></div>
   <button class="btn big" id="start">Встряхнуть шар</button>
 </section>
 
@@ -80,13 +80,13 @@
   <button id="gbox" aria-label="Потрясти коробку"><svg viewBox="0 0 200 200"><g id="glid"><path d="M100 52C60 50 52 8 80 10c18 2 20 42 20 42s2-40 20-42c28-2 20 40-20 42z" fill="#ffcf57" stroke="#d98a12" stroke-width="4"/><rect x="18" y="52" width="164" height="38" rx="9" fill="#ff4a62"/><rect x="84" y="52" width="32" height="38" fill="#ffcf57"/></g><rect x="28" y="90" width="144" height="98" rx="9" fill="#e0263f"/><rect x="28" y="90" width="144" height="16" fill="#a80f2a" opacity=".5"/><rect x="84" y="90" width="32" height="98" fill="#ffcf57"/></svg><b id="gtap">Потряси меня!</b></button>
   <article id="gcard">
     <svg class="bow" viewBox="-60 -40 120 70" aria-hidden="true"><path d="M0 0C-20-44-62-34-54-8-48 12-16 10 0 0zM0 0C20-44 62-34 54-8 48 12 16 10 0 0z" fill="#e8233f" stroke="#ffcf57" stroke-width="3"/><path d="M-4 4-22 30l12-2 6-22zM4 4l18 26-12-2-6-22z" fill="#c4112f"/><circle r="9" fill="#ff5a70" stroke="#ffcf57" stroke-width="3"/></svg>
-    <small>Волшебная ушанка решила</small>
+    <small>Волшебная ушанка предсказывает</small>
     <h2 id="gName"></h2>
-    <p class="lead">Твой факультет</p>
+    <p class="lead">Твой прогноз на 2027</p>
     <h3 id="gPow"></h3>
     <p id="gDesc"></p>
-    <figure><img id="gFig" alt="Коллекционная фигурка твоего героя"><figcaption id="gCap"></figcaption></figure>
-    <h4>Ушанка всё видела</h4>
+    <figure><img id="gFig" alt="Новогодняя картинка к твоему прогнозу"></figure>
+    <h4>Год по сезонам</h4>
     <ul id="gWhy"></ul>
     <h4>Твои купоны на 2027</h4>
     <ul id="gCoup"></ul>
@@ -95,6 +95,16 @@
   </article>
   <div class="row"><button class="btn" id="gShare">Поделиться в чате</button><button class="btn ghost" id="gBack">Спасибо!</button><button class="btn ghost" id="again">Сыграть ещё раз</button></div>
 </section>
-<script type="module" src="./game.js"></script>
+<script>
+// Download everything first and show the real progress, then start the game from the cache.
+{
+  const v = '?v=9aac94dc', files = { 'vendor/three.js': 860, 'characters.js': 126, 'audio.js': 77, 'game.js': 72, 'quests.js': 66, 'world.js': 41, 'fx.js': 20, 'lib.js': 11, 'voice/index.js': 1 };
+  const bar = document.getElementById('loadBar'), text = document.getElementById('loadText'), retry = document.getElementById('retry'), total = Object.values(files).reduce((a, b) => a + b) * 1000; let got = 0;
+  const fail = () => { if (window.READY) return; text.textContent = 'Связь замело снегом. Проверь интернет, и попробуем снова.'; retry.hidden = false; }; retry.onclick = () => location.reload();
+  const slow = setTimeout(() => { text.textContent = 'Интернет сегодня на оленях. Ещё чуть-чуть…'; }, 9000);
+  const load = async (f) => { for (let n = 0; ; n++) { let mine = 0; try { const r = await fetch(`./${f}${v}`); if (!r.ok) throw r.status; const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) return; mine += value.length; got += value.length; bar.style.width = 4 + Math.min(1, got / total) * 58 + '%'; } } catch (e) { got -= mine; if (n > 1) throw e; await new Promise((r) => setTimeout(r, 700)); } } };
+  Promise.all(Object.keys(files).map(load)).then(() => { clearTimeout(slow); const s = document.createElement('script'); s.type = 'module'; s.src = './game.js' + v; s.onerror = fail; document.body.append(s); }).catch(fail);
+}
+</script>
 </body>
 </html>

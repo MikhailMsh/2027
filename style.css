@@ -149,3 +149,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 @media (orientation:portrait){#finale{max-height:69%;gap:8px;padding-top:36px}#finale p{font-size:15px;line-height:1.36}#finale h1{font-size:clamp(28px,8.4vw,72px)}#score{flex-wrap:nowrap;gap:18px}#score dd{font-size:17px}#score dt{font-size:13px}#finale .row{gap:10px 12px}#finale .row .btn{padding:12px 20px 14px}#title{gap:13px;padding-top:50px}}
 @media (max-height:480px) and (orientation:landscape){#title{gap:9px;max-height:100%}#title p,#title small{display:none}#title h1 b{font-size:clamp(28px,5vw,46px);margin-top:2px}#title input{height:46px}.btn.big{padding:13px 28px 16px;font-size:17px}#score{display:none}#finale h1{font-size:25px}#nyName{display:inline;font-size:1em;margin-right:.3em}#finale p{font-size:14px;line-height:1.32}#finale .row{flex-wrap:nowrap}#finale .row .btn,#finale .btn.big{font-size:13px;padding:11px 16px 13px}#gift{padding-top:52px}}
 @media (max-height:480px) and (orientation:landscape){.touch #keys{bottom:14px;left:38%;max-width:64vw;font-size:14px}}
+
+.mk{pointer-events:auto;cursor:pointer;touch-action:manipulation}.mk svg{transition:scale .15s}.mk:hover svg{scale:1.14}
+#replay{position:fixed;z-index:9;left:50%;bottom:calc(var(--b) + 16px);translate:-50% 0;font-size:15px;padding:12px 22px 14px}
+#keys:not([hidden]){z-index:7}

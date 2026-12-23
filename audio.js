@@ -1162,12 +1162,19 @@ export const audio = {
     withEngine(() => { const now = engine.ctx.currentTime, g = engine.volume.gain; hold(g, now); g.linearRampToValueAtTime(volume, now + 0.05); });
   },
   suspend() {
-    hidden = true;
+    hidden = true; this.tape?.el.pause();
     withEngine(() => { clearInterval(timer); timer = 0; Promise.resolve(engine.ctx.suspend()).catch(() => {}); });
   },
-  resume() { hidden = false; withEngine(wake); },
+  resume() { hidden = false; withEngine(wake); this.tape?.el.play().catch(() => {}); },
 
-  music(name = null) { wantedTrack = name; withEngine(() => engine.music(name)); },
+  music(name = null) { this.stopSong(); wantedTrack = name; withEngine(() => engine.music(name)); },
+  // a real recorded song instead of the score; if it cannot play, the given track goes on
+  song(url, fallback) {
+    this.music(null); const el = new Audio(url); el.loop = true; const back = () => { if (this.tape?.el === el) this.music(fallback); };
+    this.tape = { el }; el.onerror = back;
+    withEngine(() => { const g = engine.ctx.createGain(); g.gain.value = 0.75; engine.ctx.createMediaElementSource(el).connect(g); g.connect(engine.musicDry); this.tape.g = g; }); el.play().catch(back);
+  },
+  stopSong() { const t = this.tape; if (!t) return; this.tape = null; safely(() => { t.g?.gain.setTargetAtTime(0, engine.ctx.currentTime, 0.25); }); setTimeout(() => t.el.pause(), 1200); },
   layers(n) { wantedLayers = clamp(Math.round(n) || 0, 0, 5); withEngine(() => engine.layers(wantedLayers)); },
   // effects are dropped while the context is asleep, otherwise they would all sound at once on waking
   sfx(name, options) { if (audible()) safely(() => engine.sfx(name, options)); },

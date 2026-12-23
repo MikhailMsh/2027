@@ -1,5 +1,5 @@
 // Sky, snow, particles, snow globe, post-processing.
-import { THREE, U, Kit, G, TAU, rng, clamp } from './lib.js?v=f28595a0';
+import { THREE, U, Kit, G, TAU, rng, clamp } from './lib.js?v=4cd1fdff';
 
 // ---------- particles: one draw call, motion is solved in the vertex shader ----------
 export class Particles {

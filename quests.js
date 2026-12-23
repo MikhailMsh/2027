@@ -1,7 +1,7 @@
 // The five quests and the finale.
-import { THREE, U, Kit, G, mat, MATS, clamp, lerp, damp, smooth, TAU, rng } from './lib.js?v=f28595a0';
-import * as M from './game.js?v=f28595a0';
-import { SPOT, groundY, textTex } from './world.js?v=f28595a0';
+import { THREE, U, Kit, G, mat, MATS, clamp, lerp, damp, smooth, TAU, rng } from './lib.js?v=4cd1fdff';
+import * as M from './game.js?v=4cd1fdff';
+import { SPOT, groundY, textTex } from './world.js?v=4cd1fdff';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const R = Math.random;
@@ -113,6 +113,7 @@ async function factory() {
   A.group.rotation.y = -Math.PI / 2 - 0.3; sfx('fanfare'); M.cheerFor(4); A.st.cheer = true; const hp = g.hero.p; g.hero.face = -Math.PI / 2; M.fixed([hp.x - 7, 3.6, hp.z + 1], [hp.x, 1.7, hp.z], 3); await wait(0.8); await say([['master', 'Все подарки спасены! Глаз как у тестировщика в поиске багов и как у мамы на распродаже. Держи звезду!']]); await M.giveStar(1, [hp.x, gy + 2.6, hp.z], 39, [48, -5]); A.st.cheer = false;
 }
 const audio = (n) => M.audio.music(n);
+const TAPE = ''; // './music/memes.mp3': a recorded song for the meme contest, empty means the built-in tune
 
 // ---------- 3. the ice castle: repeat the melody ----------
 async function melody() {
@@ -150,7 +151,7 @@ async function flight() {
     if (R() < dt * 60) { const b = tp; fx.one(b.x + (R() - 0.5) * 1.6, b.y + 0.2, b.z + (R() - 0.5) * 1.6, -o.t.x * 3, -0.5, -o.t.z * 3, TRAIL[(R() * 3) | 0], 2.2, 0.5, 0.8, 0.3, 1); }
     c.goalP.copy(tp).addScaledVector(o.t, M.portrait() ? -15 : -11.5).addScaledVector(up, 5); c.goalT.copy(tp).addScaledVector(o.t, 9).addScaledVector(up, 0.8); const kk = 1 - Math.exp(-lerp(1.6, 5, smooth(0, 0.06, u)) * dt); c.pos.lerp(c.goalP, kk); c.tgt.lerp(c.goalT, kk); c.pos.y = Math.max(c.pos.y, groundY(c.pos.x, c.pos.z) + 1.2);
     for (const r of rings) { r.m.rotateZ(dt * 0.8); if (r.on && r.u > u0 && r.u <= u) { r.on = false; if (Math.hypot(ox - r.ox, oy - r.oy) < 3.8) { got++; chain++; M.meter(got, need); sfx('ring', { pitch: 1 + Math.min(chain, 12) * 0.06 }); fx.burst({ p: r.m.position, n: 60, sp: 11, v: [o.t.x * 9, o.t.y * 9, o.t.z * 9], colors: ['#4ff0b0', '#fff', '#c07bff'], life: 1, size: 0.6 }); M.gsap.to(r.m.scale, { x: 2, y: 2, z: 2, duration: 0.3, onComplete: () => (r.m.visible = false) }); if (got === need) { M.combo('Домчали!'); sfx('right'); M.gsap.to(M.post.u.uFlash, { value: 1, duration: 0.5, delay: 1.1, onComplete: res }); } else if (chain % 5 === 0) M.combo(`${chain} подряд!`); } else { chain = 0; M.gsap.to(r.m.scale, { x: 0, y: 0, z: 0, duration: 0.5 }); } } }
-    for (const f of M.W.floaters) if (f.visible && f.position.distanceTo(tp) < 3.4) { f.visible = false; sfx('pop'); fx.burst({ p: f.position, n: 50, sp: 7, colors: CONF, life: 1.2, size: 0.5, g: 5 }); M.combo('Бах!'); M.gsap.delayedCall(20, () => (f.visible = true)); }
+    for (const f of M.W.floaters) if (f.visible && !f.userData.back && f.position.distanceTo(tp) < 3.4) { f.visible = false; sfx('pop'); fx.burst({ p: f.position, n: 50, sp: 7, colors: CONF, life: 1.2, size: 0.5, g: 5 }); M.combo('Бах!'); M.gsap.delayedCall(20, () => (f.visible = true)); }
     if (u >= 1) res(); });
   await fin; stop(); for (const r of rings) M.scene.remove(r.m); tp.copy(home); T.group.rotation.set(0, homeR, 0); T.st.speed = 0; T.st.fly = 0; sfx('bells'); M.scene.add(hg); h.ride = false; h.p.set(33, groundY(33, 28), 28); h.v.set(0, 0, 0); h.yaw = 2.6; hg.rotation.set(0, h.yaw, 0); M.meter(null); goal(null); M.hideKeys(); M.puff(home, 30); g.busy = false; M.gsap.to(M.post.u.uFlash, { value: 0, duration: 0.7, overwrite: true }); M.fixed([27.5, home.y + 4, 22.5], [35, home.y + 1.6, 30], 9);
   actors.ded.st.cheer = true; M.cheerFor(3); await say([['ded', 'Хо-хо-хо! Домчали быстрее такси тридцать первого декабря! И без повышенного тарифа. Держи звезду!']]); actors.ded.st.cheer = false; await M.giveStar(3, [h.p.x, h.p.y + 2.4, h.p.z], 42, [29, 38]); back();
@@ -200,7 +201,7 @@ async function memes() {
   const { g, say, goal, sfx, fx, actors, wait } = M, A = actors.goat, tv = g.tv, tp = tv.group.position, gp = A.group.position, h = g.hero, P = M.portrait(); h.p.set(-21.8, groundY(-21.8, -18), -18); h.v.set(0, 0, 0); h.face = Math.atan2(tp.x - h.p.x, tp.z - h.p.z); const home = gp.clone(); gp.set(-18.9, groundY(-18.9, -21.5), -21.5); A.group.rotation.y = 0.75; h.face = 0.9;
   M.fixed(P ? [-13.9, 4.0, -16.3] : [-16.3, 3.2, -16.2], P ? [-20.2, 0.9, -20.3] : [-20.4, 1.45, -20.3], 2.4);
   if (!await say([['goat', 'Добро пожаловать на великий конкурс старых мемов! Я ведущая, судья и немножко звезда.'], ['goat', 'Восемь вопросов. Ошибаться можно: за неправильный ответ штрафую только смехом!']], [['Я олд, погнали!', 1], ['Чуть позже', 0]])) { gp.copy(home); M.follow(); return; }
-  audio('catch'); const mix = (a) => a.map((v) => [R(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]), pot = mix(MEMES.filter((m) => m[4])), rest = mix(MEMES.filter((m) => m[5])), set = [...mix(PICS).map((p) => [...p, 'pic']), pot[0], rest[0]]; { const a = set.splice(6, 2); set.splice(2, 0, a[1]); set.splice(5, 0, a[0]); } let ok = 0; g.st.memes = set.length; g.st.meme = 0; let y = mix(YES), n = mix(NO);
+  TAPE ? M.audio.song(TAPE, 'catch') : audio('catch'); const mix = (a) => a.map((v) => [R(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]), pot = mix(MEMES.filter((m) => m[4])), rest = mix(MEMES.filter((m) => m[5])), set = [...mix(PICS).map((p) => [...p, 'pic']), pot[0], rest[0]]; { const a = set.splice(6, 2); set.splice(2, 0, a[1]); set.splice(5, 0, a[0]); } let ok = 0; g.st.memes = set.length; g.st.meme = 0; let y = mix(YES), n = mix(NO);
   for (let i = 0; i < set.length; i++) { const [em, q, right, wrong] = set[i], isPic = set[i][4] === 'pic'; if (!isPic || !(await tv.pic(em))) tv.show(isPic ? '?' : em); sfx('go', { v: 0.6 }); A.st.cheer = false; const a = await say([['goat', q]], mix([[right, 1], ...wrong.map((w) => [w, 0])])); g.busy = true; if (a) { ok++; g.st.meme = ok; if (!isPic || !(await tv.pic(em, right, '#0b8a5ee6'))) tv.show(right, 'верно!', ['#2fe08a', '#0b7a55']); sfx('right'); sfx('perfect'); M.combo('Олд!'); A.st.cheer = true; M.cheerFor(1.4); fx.burst({ p: V(tp.x + 0.6, tp.y + 3, tp.z + 0.6), n: 90, sp: 7, colors: CONF, life: 1.4, size: 0.42, g: 6 }); } else { if (!isPic || !(await tv.pic(em, right, '#d8456ae6'))) tv.show(right, 'вот это было', ['#ffb33d', '#d8456a']); sfx('wrong', { v: 0.5 }); g.cam.shake = 0.2; } await say([['goat', (a ? y : n)[i % (a ? y : n).length]]]); g.busy = true; }
   tv.show(`${ok} из ${set.length}`, ok === set.length ? 'легенда!' : 'красота!', ['#ffc23e', '#e2304f']); sfx('fanfare'); A.st.cheer = true; M.cheerFor(3); fx.burst({ p: V(tp.x + 0.6, tp.y + 3.6, tp.z + 0.6), n: 200, sp: 11, colors: CONF, life: 2, size: 0.5, g: 5 }); await wait(0.6);
   await say([['goat', ok === set.length ? 'Все до одного! Интернет помнит тебя, а ты помнишь интернет. Звезда твоя!' : ok >= 4 ? 'Отличный результат! Память хорошая, вкус отменный. Держи звезду!' : 'Счастливый человек: столько мемов впереди! Держи звезду и смейся на здоровье!']]); await M.giveStar(4, [h.p.x, h.p.y + 2.4, h.p.z], 34, [-24, -24]); tv.show('Мемы', 'великий конкурс'); gp.copy(home); A.group.rotation.y = 0.7;
